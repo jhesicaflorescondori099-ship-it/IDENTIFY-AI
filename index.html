@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IDENTIFY AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="splash">
+  <div class="splash-grid"></div>
+  <div class="splash-content">
+    <div class="splash-logo">
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+        <rect width="72" height="72" rx="20" fill="#1E40AF"/>
+        <rect width="72" height="72" rx="20" fill="url(#lg)" opacity="0.7"/>
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="72" y2="72">
+            <stop offset="0%" stop-color="#3B82F6"/>
+            <stop offset="100%" stop-color="#7C3AED"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 50 L36 22 L50 50 L43 43 L36 36 L29 43 Z" fill="white" opacity="0.95"/>
+        <circle cx="36" cy="53" r="4" fill="#10B981"/>
+      </svg>
+    </div>
+    <h1 class="splash-title">IDENTIFY AI</h1>
+    <p class="splash-sub">Detección inteligente de fraudes en mensajería instantánea</p>
+    <div class="splash-chips">
+      <span class="chip">NLP · BERT</span>
+      <span class="chip">Machine Learning</span>
+      <span class="chip">Android · TF Lite</span>
+    </div>
+    <button class="splash-btn" onclick="startApp()">Iniciar simulación →</button>
+    <div class="splash-footer">Proyecto Integrador Intermedio 1</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <svg width="28" height="28" viewBox="0 0 72 72" fill="none">
+        <rect width="72" height="72" rx="20" fill="#1E40AF"/>
+        <path d="M22 50 L36 22 L50 50 L43 43 L36 36 L29 43 Z" fill="white" opacity="0.95"/>
+        <circle cx="36" cy="53" r="4" fill="#10B981"/>
+      </svg>
+      <span class="sb-name">IDENTIFY AI</span>
+      <div class="sb-status" title="Sistema activo"></div>
+    </div>
+
+    <nav class="sb-nav">
+      <button class="nb active" data-tab="mensajes" onclick="switchTab(this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Mensajes
+        <span class="nb-badge">2</span>
+      </button>
+      <button class="nb" data-tab="escaner" onclick="switchTab(this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Analizador IA
+      </button>
+      <button class="nb" data-tab="estadisticas" onclick="switchTab(this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Estadísticas
+      </button>
+      <button class="nb" data-tab="arquitectura" onclick="switchTab(this)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="7" height="7"/><rect x="15" y="3" width="7" height="7"/><rect x="9" y="14" width="7" height="7"/><line x1="5.5" y1="10" x2="9" y2="17.5"/><line x1="18.5" y1="10" x2="15" y2="17.5"/></svg>
+        Arquitectura
+      </button>
+    </nav>
+
+    <div class="sb-foot">
+      <div class="model-pill">
+        <div class="model-dot"></div>
+        <div>
+          <div class="model-name">Modelo BERT activo</div>
+          <div class="model-acc">Precisión: 94.7%</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOAST -->
+    <div class="toast hidden" id="toast">
+      <span class="toast-ico">⚠</span>
+      <div>
+        <div class="toast-t">Fraude detectado</div>
+        <div class="toast-m" id="toast-msg"></div>
+      </div>
+      <button onclick="closeToast()">✕</button>
+    </div>
+
+    <!-- MENSAJES -->
+    <div id="tab-mensajes" class="panel active">
+      <div class="ph">
+        <div>
+          <h2 class="pt">Bandeja de mensajes</h2>
+          <p class="pd">Analizados automáticamente por la IA en tiempo real</p>
+        </div>
+        <button class="hbtn" onclick="simulateNew()">+ Simular mensaje</button>
+      </div>
+      <div class="filters" id="filters">
+        <button class="fb active" onclick="filterMsg('todos',this)">Todos <b>5</b></button>
+        <button class="fb" onclick="filterMsg('alto',this)">⚠ Alto riesgo <b class="red">2</b></button>
+        <button class="fb" onclick="filterMsg('medio',this)">◈ Medio <b class="yellow">1</b></button>
+        <button class="fb" onclick="filterMsg('bajo',this)">✓ Seguros <b class="green">2</b></button>
+      </div>
+      <div class="msg-grid" id="msg-grid"></div>
+
+      <!-- DETAIL -->
+      <div class="detail-ov hidden" id="detail-ov">
+        <div class="detail-card">
+          <button class="back" onclick="closeDetail()">← Volver a mensajes</button>
+          <div class="detail-top">
+            <div class="detail-avatar" id="d-avatar"></div>
+            <div>
+              <div class="d-from" id="d-from"></div>
+              <div class="d-meta"><span id="d-app"></span> · <span id="d-time"></span></div>
+            </div>
+            <div class="d-risk-pill" id="d-risk-pill"></div>
+          </div>
+
+          <div class="d-msg-box">
+            <div class="d-msg-label">Mensaje recibido</div>
+            <div class="d-msg-text" id="d-msg-text"></div>
+          </div>
+
+          <div class="d-analysis">
+            <div class="semaforo-block">
+              <div class="semaforo">
+                <div class="sl" id="sl-rojo" title="Alto riesgo"></div>
+                <div class="sl" id="sl-amarillo" title="Riesgo medio"></div>
+                <div class="sl" id="sl-verde" title="Sin riesgo"></div>
+              </div>
+              <div>
+                <div class="d-risk-big" id="d-risk-big"></div>
+                <div class="d-score" id="d-score"></div>
+                <div class="d-desc" id="d-desc"></div>
+              </div>
+            </div>
+
+            <div class="inds-block">
+              <div class="block-title">Indicadores del modelo NLP</div>
+              <div id="d-inds"></div>
+            </div>
+
+            <div class="kw-block">
+              <div class="block-title">Palabras clave detectadas</div>
+              <div class="kw-list" id="d-kw"></div>
+            </div>
+
+            <div class="d-actions">
+              <button class="abtn red-btn" onclick="alert('Mensaje reportado a la base de datos de fraudes.')">Reportar fraude</button>
+              <button class="abtn green-btn" onclick="alert('Marcado como seguro. El modelo aprenderá de esto.')">Marcar seguro</button>
+              <button class="abtn blue-btn" onclick="switchTabById('arquitectura')">Ver arquitectura</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALIZADOR -->
+    <div id="tab-escaner" class="panel hidden">
+      <div class="ph">
+        <div>
+          <h2 class="pt">Analizador de mensajes</h2>
+          <p class="pd">Escribe o pega un mensaje y la IA lo clasifica en tiempo real</p>
+        </div>
+      </div>
+      <div class="scanner-wrap">
+        <div class="scanner-left">
+          <label class="field-label">Mensaje a analizar</label>
+          <textarea id="scan-input" class="scan-ta" placeholder="Ej: Hola mamá, soy tu hijo, tuve un accidente y cambié mi número. Necesito que me transfieras Bs. 500 urgente..."></textarea>
+          <div class="scan-opts">
+            <div class="scan-opt">
+              <label class="field-label">Plataforma</label>
+              <select id="scan-plat" class="scan-sel">
+                <option>WhatsApp</option>
+                <option>Messenger</option>
+                <option>Telegram</option>
+                <option>SMS</option>
+              </select>
+            </div>
+            <div class="scan-opt">
+              <label class="field-label">Remitente</label>
+              <select id="scan-rem" class="scan-sel">
+                <option>Número desconocido</option>
+                <option>Contacto guardado</option>
+                <option>Institución bancaria</option>
+                <option>Empresa / servicio</option>
+              </select>
+            </div>
+          </div>
+          <button class="scan-btn" onclick="runScan()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Analizar con IA
+          </button>
+          <div class="examples-row">
+            <span class="ex-label">Probar ejemplo:</span>
+            <button class="ex-btn" onclick="loadEx(0)">Cuento del tío</button>
+            <button class="ex-btn" onclick="loadEx(1)">Phishing banco</button>
+            <button class="ex-btn" onclick="loadEx(2)">Mensaje normal</button>
+          </div>
+        </div>
+        <div class="scanner-right hidden" id="scan-result">
+          <div class="scan-res-header">
+            <div class="scan-res-title">Resultado del análisis</div>
+            <div class="pipeline" id="pipeline">
+              <div class="pipe-step" id="ps1">① Tokenización</div>
+              <div class="pipe-arr">→</div>
+              <div class="pipe-step" id="ps2">② Vectorización</div>
+              <div class="pipe-arr">→</div>
+              <div class="pipe-step" id="ps3">③ Clasificación</div>
+            </div>
+          </div>
+          <div id="scan-res-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+    <div id="tab-estadisticas" class="panel hidden">
+      <div class="ph">
+        <div>
+          <h2 class="pt">Estadísticas del sistema</h2>
+          <p class="pd">Métricas de rendimiento del modelo IA en producción</p>
+        </div>
+      </div>
+      <div class="stats-top">
+        <div class="sc big">
+          <div class="sc-num blue">47</div>
+          <div class="sc-label">Mensajes analizados hoy</div>
+          <div class="sc-trend">↑ +12 vs ayer</div>
+        </div>
+        <div class="sc"><div class="sc-num red">3</div><div class="sc-label">Alto riesgo</div></div>
+        <div class="sc"><div class="sc-num yellow">7</div><div class="sc-label">Riesgo medio</div></div>
+        <div class="sc"><div class="sc-num green">37</div><div class="sc-label">Sin riesgo</div></div>
+      </div>
+
+      <div class="charts-row">
+        <div class="cc">
+          <h3 class="cc-title">Métricas del modelo BERT</h3>
+          <div id="metrics-bars"></div>
+        </div>
+        <div class="cc">
+          <h3 class="cc-title">Indicadores de fraude más frecuentes</h3>
+          <div id="freq-bars"></div>
+        </div>
+      </div>
+
+      <div class="cc full">
+        <h3 class="cc-title">Actividad semanal</h3>
+        <div class="weekly" id="weekly"></div>
+      </div>
+
+      <div class="cc full">
+        <h3 class="cc-title">Stack tecnológico</h3>
+        <div class="tech-grid">
+          <div class="tech"><span class="tb py">Python</span><small>Backend IA</small></div>
+          <div class="tech"><span class="tb bert">BERT/NLP</span><small>Modelo NLP</small></div>
+          <div class="tech"><span class="tb tf">TF Lite</span><small>Móvil</small></div>
+          <div class="tech"><span class="tb and">Android</span><small>App</small></div>
+          <div class="tech"><span class="tb api">FastAPI</span><small>API REST</small></div>
+          <div class="tech"><span class="tb pg">PostgreSQL</span><small>Base de datos</small></div>
+          <div class="tech"><span class="tb git">Git/Scrum</span><small>Metodología</small></div>
+          <div class="tech"><span class="tb sk">Scikit-learn</span><small>ML clásico</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARQUITECTURA -->
+    <div id="tab-arquitectura" class="panel hidden">
+      <div class="ph">
+        <div>
+          <h2 class="pt">Arquitectura del sistema</h2>
+          <p class="pd">Haz clic en cada módulo para ver sus detalles</p>
+        </div>
+      </div>
+      <div class="arch-wrap">
+        <div class="arch-modules" id="arch-modules"></div>
+        <div class="arch-detail hidden" id="arch-detail">
+          <div class="ad-header">
+            <div class="ad-icon" id="ad-icon"></div>
+            <div>
+              <div class="ad-title" id="ad-title"></div>
+              <div class="ad-sub" id="ad-sub"></div>
+            </div>
+            <button class="ad-close" onclick="closeArchDetail()">✕</button>
+          </div>
+          <div class="ad-body" id="ad-body"></div>
+          <div class="ad-tech" id="ad-tech"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
